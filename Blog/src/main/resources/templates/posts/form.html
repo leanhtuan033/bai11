@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Bài viết')}"><title>Bài viết</title></head>
+<body class="bg-light">
+<div th:replace="~{fragments :: nav}"></div>
+<div class="container my-4" style="max-width: 960px;">
+    <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+    <div class="card shadow-sm" style="max-width: 720px;">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0" th:text="${post.id == null} ? 'Thêm bài viết' : 'Cập nhật bài viết'">Bài viết</h5>
+        </div>
+        <div class="card-body">
+            <form th:object="${post}" method="post" novalidate
+                  th:action="${post.id == null} ? @{/posts/create} : @{/posts/{id}/edit(id=${post.id})}">
+
+                <div class="mb-3">
+                    <label for="title" class="form-label">Tiêu đề</label>
+                    <input type="text" id="title" th:field="*{title}" class="form-control"
+                           th:classappend="${#fields.hasErrors('title')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                </div>
+
+                <!-- Chọn danh mục -->
+                <div class="mb-3">
+                    <label for="category" class="form-label">Danh mục</label>
+                    <select id="category" th:field="*{category.id}" class="form-select"
+                            th:classappend="${#fields.hasErrors('category')} ? 'is-invalid'">
+                        <option value="">-- Chọn danh mục --</option>
+                        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+                    </select>
+                    <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="content" class="form-label">Nội dung</label>
+                    <textarea id="content" th:field="*{content}" rows="8" class="form-control"
+                              th:classappend="${#fields.hasErrors('content')} ? 'is-invalid'"></textarea>
+                    <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></div>
+                </div>
+
+                <button type="submit" class="btn btn-success">Lưu</button>
+                <a th:href="@{/posts}" class="btn btn-secondary">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

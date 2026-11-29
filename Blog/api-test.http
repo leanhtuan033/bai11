@@ -1,0 +1,20 @@
+### 1. Xem danh sách các category
+GET http://localhost:8080/api/categories
+
+### 2. Xem danh sách các bài viết
+GET http://localhost:8080/api/posts
+
+### 3. Xem danh sách các bài viết của một category (category 1)
+GET http://localhost:8080/api/categories/1/posts
+
+### 3b. Category chưa có bài viết -> 204 No Content (category 4 - Ẩm thực)
+GET http://localhost:8080/api/categories/4/posts
+
+### 3c. Category không tồn tại -> 404 Not Found
+GET http://localhost:8080/api/categories/99/posts
+
+### 4. Xem chi tiết một bài viết
+GET http://localhost:8080/api/posts/1
+
+### 4b. Bài viết không tồn tại -> 404 Not Found
+GET http://localhost:8080/api/posts/999

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Danh sách bài viết')}"><title>Danh sách bài viết</title></head>
+<body class="bg-light">
+<div th:replace="~{fragments :: nav}"></div>
+<div class="container my-4" style="max-width: 960px;">
+    <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+    <!-- Tìm kiếm theo tiêu đề, sắp xếp theo thời gian tạo, số bài mỗi trang -->
+    <form method="get" th:action="@{/posts}" class="row g-2 mb-3">
+        <input type="hidden" name="categoryId" th:if="${categoryId != null}" th:value="${categoryId}">
+        <div class="col-md-5">
+            <input type="text" name="title" th:value="${title}" class="form-control" placeholder="Tìm theo tiêu đề...">
+        </div>
+        <div class="col-md-3">
+            <select name="sort" class="form-select">
+                <option value="desc" th:selected="${sort == 'desc'}">Mới nhất trước</option>
+                <option value="asc" th:selected="${sort == 'asc'}">Cũ nhất trước</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="size" class="form-select">
+                <option th:each="s : ${#numbers.sequence(5, 20, 5)}" th:value="${s}" th:text="${s + ' bài/trang'}"
+                        th:selected="${s == size}"></option>
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-striped bg-white align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th style="width: 50px;">#</th>
+            <th>Tiêu đề</th>
+            <th style="width: 140px;">Danh mục</th>
+            <th style="width: 150px;">Ngày tạo</th>
+            <th style="width: 150px;"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${posts.content}">
+            <td th:text="${p.id}"></td>
+            <td><a th:href="@{/posts/{id}(id=${p.id})}" class="text-decoration-none" th:text="${p.title}"></a></td>
+            <td><span class="badge bg-primary" th:text="${p.category.name}"></span></td>
+            <td th:text="${#temporals.format(p.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+            <td>
+                <a th:href="@{/posts/{id}/edit(id=${p.id})}" class="btn btn-sm btn-warning">Sửa</a>
+                <form th:action="@{/posts/{id}/delete(id=${p.id})}" method="post" class="d-inline"
+                      onsubmit="return confirm('Bạn có chắc muốn xóa bài viết này?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${posts.empty}">
+            <td colspan="5" class="text-center text-muted">Không có bài viết nào.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Phân trang -->
+    <div class="d-flex justify-content-between align-items-center" th:if="${posts.totalPages > 0}">
+        <small class="text-muted">
+            Trang <span th:text="${posts.number + 1}"></span>/<span th:text="${posts.totalPages}"></span>
+            - Tổng <span th:text="${posts.totalElements}"></span> bài viết
+        </small>
+        <nav th:if="${posts.totalPages > 1}">
+            <ul class="pagination mb-0">
+                <li class="page-item" th:classappend="${posts.first} ? 'disabled'">
+                    <a class="page-link" th:href="@{/posts(page=${posts.number - 1}, size=${size}, title=${title}, categoryId=${categoryId}, sort=${sort})}">&laquo; Trước</a>
+                </li>
+                <li class="page-item" th:each="i : ${#numbers.sequence(0, posts.totalPages - 1)}"
+                    th:classappend="${i == posts.number} ? 'active'">
+                    <a class="page-link" th:href="@{/posts(page=${i}, size=${size}, title=${title}, categoryId=${categoryId}, sort=${sort})}" th:text="${i + 1}"></a>
+                </li>
+                <li class="page-item" th:classappend="${posts.last} ? 'disabled'">
+                    <a class="page-link" th:href="@{/posts(page=${posts.number + 1}, size=${size}, title=${title}, categoryId=${categoryId}, sort=${sort})}">Sau &raquo;</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Danh mục')}"><title>Danh mục</title></head>
+<body class="bg-light">
+<div th:replace="~{fragments :: nav}"></div>
+<div class="container my-4" style="max-width: 960px;">
+    <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+    <div class="card shadow-sm" style="max-width: 560px;">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0" th:text="${category.id == null} ? 'Tạo danh mục mới' : 'Chỉnh sửa danh mục'">Danh mục</h5>
+        </div>
+        <div class="card-body">
+            <form th:object="${category}" method="post" novalidate
+                  th:action="${category.id == null} ? @{/categories/create} : @{/categories/{id}/edit(id=${category.id})}">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Tên danh mục</label>
+                    <input type="text" id="name" th:field="*{name}" class="form-control"
+                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+                <button type="submit" class="btn btn-success">Lưu</button>
+                <a th:href="@{/categories}" class="btn btn-secondary">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

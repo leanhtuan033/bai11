@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Chi tiết bài viết')}"><title>Chi tiết bài viết</title></head>
+<body class="bg-light">
+<div th:replace="~{fragments :: nav}"></div>
+<div class="container my-4" style="max-width: 960px;">
+    <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+    <a th:href="@{/posts}" class="btn btn-outline-secondary btn-sm mb-3">&larr; Danh sách bài viết</a>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <!-- Hiển thị tên danh mục khi xem một bài viết -->
+            <a th:href="@{/posts(categoryId=${post.category.id})}" class="badge bg-primary text-decoration-none mb-2"
+               th:text="${post.category.name}"></a>
+            <h3 th:text="${post.title}"></h3>
+            <small class="text-muted" th:text="${#temporals.format(post.createdAt, 'dd/MM/yyyy HH:mm')}"></small>
+            <hr>
+            <p style="white-space: pre-line;" th:text="${post.content}"></p>
+            <a th:href="@{/posts/{id}/edit(id=${post.id})}" class="btn btn-warning">Sửa</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
